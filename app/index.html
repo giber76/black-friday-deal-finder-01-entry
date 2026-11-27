@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealVerdict — Black Friday 2026: 51 real deals, checked</title>
+<meta name="description" content="Black Friday 2026 deal finder: 51 real deals at Amazon, Best Buy, Walmart and Costco, each price checked 19–27 Nov 2026 and judged new low, great, good or routine.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div class="brand"><span class="brand-mark">✓</span> DEAL<span class="brand-verdict">VERDICT</span></div>
+    <h1>Black Friday 2026, <em>checked.</em></h1>
+    <p class="lede">51 real deals at Amazon, Best Buy, Walmart and Costco. Every price was
+    verified at the store or in a deals source that names the store, 19–27 Nov 2026 —
+    and every deal gets a verdict: is it really a deal, or just a sale tag?</p>
+    <div class="stats" id="stats"></div>
+    <p class="hero-note">Prices move all day on Black Friday. Check the price at checkout before you buy.</p>
+  </div>
+</header>
+
+<nav class="toolbar" id="toolbar">
+  <div class="toolbar-in">
+    <input id="search" type="search" placeholder="Search deals — try “AirPods”, “Dyson”, “LEGO”…" aria-label="Search deals" autocomplete="off">
+    <div class="chips" id="chips" role="group" aria-label="Category"></div>
+    <div class="selects">
+      <select id="store" aria-label="Store"><option value="">All stores</option></select>
+      <select id="verdict" aria-label="Verdict">
+        <option value="">Any verdict</option>
+        <option value="new-low">★ New lows only</option>
+        <option value="great">Great deals</option>
+        <option value="good">Good deals</option>
+        <option value="routine">Routine — skip these</option>
+      </select>
+      <select id="mindisc" aria-label="Minimum discount">
+        <option value="0">Any discount</option>
+        <option value="20">20% off or more</option>
+        <option value="30">30% off or more</option>
+        <option value="40">40% off or more</option>
+        <option value="50">50% off or more</option>
+      </select>
+      <select id="sort" aria-label="Sort">
+        <option value="verdict">Sort: best verdict first</option>
+        <option value="pct">Sort: biggest % off</option>
+        <option value="save">Sort: biggest $ saving</option>
+        <option value="price-asc">Sort: lowest price</option>
+        <option value="price-desc">Sort: highest price</option>
+      </select>
+    </div>
+    <div class="count" id="count"></div>
+  </div>
+</nav>
+
+<main>
+  <section id="detail" class="detail" hidden></section>
+  <section id="grid" class="grid" aria-live="polite"></section>
+  <p id="empty" class="empty" hidden>No deals match that search. Try a different word, store or discount.</p>
+</main>
+
+<section class="method">
+  <div class="method-in">
+    <h2>How a deal earns its verdict</h2>
+    <div class="verdict-key" id="verdict-key"></div>
+    <h2>How we checked</h2>
+    <ul>
+      <li>Every price was read at the store itself or in a deals source that names the store, 19–27 Nov 2026. Each card shows the check date and the source.</li>
+      <li>“Usual price” is the store’s list price or the price the store’s own release states — never a made-up anchor. The % off is computed from the two prices.</li>
+      <li>A deal is a <strong>new low</strong> only when a source calls it the lowest price ever recorded for that listing. A <strong>routine</strong> cut is a real price, just a small one — Cyber Monday may beat it.</li>
+      <li>Sale links go to the store’s own search for the exact product, so the link always opens the matching listing. Prices move — confirm at checkout.</li>
+      <li>DealVerdict takes no money from any store. No store paid to appear here.</li>
+    </ul>
+    <h2>When the sales run</h2>
+    <p>Amazon Black Friday Week 19–30 Nov · Best Buy Black Friday Sale 19–28 Nov · Walmart Black Friday Deals 23–29 Nov · Costco Black Friday prices 27–30 Nov · Cyber Monday 30 Nov.</p>
+  </div>
+</section>
+
+<footer>
+  <p>DealVerdict — an independent Black Friday 2026 deal finder. Not affiliated with Amazon, Best Buy, Walmart, Costco or any brand shown. Prices checked 19–27 Nov 2026.</p>
+</footer>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
