@@ -64,7 +64,11 @@ function filtered() {
     if (state.verdict && d.verdict !== state.verdict) return false;
     if (discountPct(d) < state.mindisc) return false;
     if (state.q) {
-      const hay = (d.name + ' ' + d.store + ' ' + d.cat).toLowerCase();
+      // Match the name, store and category — and the verdict explanation
+      // (d.why) and any note: a shopper searching "cheapest", "OLED" or
+      // "gift" is looking for what the deal's verdict says, not just its
+      // product name, and used to get zero results for those words.
+      const hay = (d.name + ' ' + d.store + ' ' + d.cat + ' ' + d.why + ' ' + (d.note || '')).toLowerCase();
       if (!state.q.split(/\s+/).every((w) => hay.includes(w))) return false;
     }
     return true;
@@ -108,9 +112,13 @@ grid.addEventListener('click', (e) => {
   if (card) location.hash = '#/deal/' + card.dataset.id;
 });
 grid.addEventListener('keydown', (e) => {
-  if (e.key !== 'Enter') return;
+  // Cards are keyboard-focusable links: Enter and Space both open the deal.
+  // (Space used to do nothing but scroll the page.)
+  if (e.key !== 'Enter' && e.key !== ' ') return;
   const card = e.target.closest('.card');
-  if (card) location.hash = '#/deal/' + card.dataset.id;
+  if (!card) return;
+  e.preventDefault();
+  location.hash = '#/deal/' + card.dataset.id;
 });
 
 function renderDetail() {
